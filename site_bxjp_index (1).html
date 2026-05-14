@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BXJP | Beyblade X João Pessoa</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    :root {
+      --azul: #071b3a;
+      --azul-2: #0b2d5c;
+      --azul-3: #103f7a;
+      --laranja: #ff7a00;
+      --laranja-2: #ffb000;
+      --branco: #ffffff;
+      --cinza: #d7e3f4;
+      --escuro: #020916;
+    }
+
+    body {
+      background: radial-gradient(circle at top, var(--azul-3), var(--azul) 45%, var(--escuro));
+      color: var(--branco);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      width: 100%;
+      padding: 18px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(2, 9, 22, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 122, 0, 0.25);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(255, 122, 0, 0.45));
+    }
+
+    .brand-text h1 {
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      color: var(--cinza);
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: var(--cinza);
+    }
+
+    nav a:hover {
+      color: var(--laranja-2);
+    }
+
+    .hero {
+      padding: 80px 8% 60px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 122, 0, 0.6);
+      border-radius: 999px;
+      color: var(--laranja-2);
+      background: rgba(255, 122, 0, 0.08);
+      font-weight: bold;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      line-height: 0.98;
+      max-width: 760px;
+      text-transform: uppercase;
+    }
+
+    .hero h2 strong {
+      color: var(--laranja-2);
+      text-shadow: 0 0 20px rgba(255, 122, 0, 0.38);
+    }
+
+    .hero p {
+      margin-top: 22px;
+      color: var(--cinza);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      max-width: 670px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .btn {
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-weight: bold;
+      transition: 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--laranja), var(--laranja-2));
+      color: #1a0b00;
+      box-shadow: 0 10px 30px rgba(255, 122, 0, 0.25);
+    }
+
+    .btn-secondary {
+      border-color: rgba(255, 255, 255, 0.25);
+      color: var(--branco);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .hero-logo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+
+    .hero-logo img {
+      width: min(100%, 430px);
+      filter: drop-shadow(0 0 35px rgba(255, 122, 0, 0.42));
+    }
+
+    section {
+      padding: 60px 8%;
+    }
+
+    .section-title {
+      margin-bottom: 26px;
+    }
+
+    .section-title span {
+      color: var(--laranja-2);
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    .section-title h3 {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      margin-top: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 24px;
+      min-height: 210px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .card .icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(255, 122, 0, 0.14);
+      color: var(--laranja-2);
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+    }
+
+    .card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--cinza);
+      line-height: 1.55;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .card a {
+      color: var(--laranja-2);
+      font-weight: bold;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .about-box {
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.035));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 30px;
+    }
+
+    .about-box p {
+      color: var(--cinza);
+      line-height: 1.7;
+      margin-top: 14px;
+    }
+
+    .highlight {
+      border-left: 5px solid var(--laranja);
+    }
+
+    .event-box {
+      background: linear-gradient(135deg, rgba(255, 122, 0, 0.15), rgba(7, 27, 58, 0.7));
+      border: 1px solid rgba(255, 122, 0, 0.25);
+      border-radius: 28px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .event-box p {
+      color: var(--cinza);
+      line-height: 1.65;
+      margin-top: 12px;
+    }
+
+    .event-actions {
+      display: grid;
+      gap: 12px;
+    }
+
+    footer {
+      padding: 32px 8%;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--cinza);
+      text-align: center;
+      background: rgba(2, 9, 22, 0.78);
+    }
+
+    @media (max-width: 900px) {
+      header {
+        align-items: flex-start;
+        gap: 16px;
+        flex-direction: column;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .hero,
+      .about,
+      .event-box {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+
+      .btn {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#inicio" class="brand">
+      <img src="BXJP LOGO T.png" alt="Logo BXJP" />
+      <div class="brand-text">
+        <h1>BXJP</h1>
+        <span>Beyblade X João Pessoa</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#links">Links</a>
+      <a href="#torneios">Torneios</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main id="inicio" class="hero">
+    <div>
+      <span class="tag">Organização esportiva de Beyblade X</span>
+      <h2>BXJP <strong>gira</strong> João Pessoa</h2>
+      <p>
+        A BXJP é a comunidade de Beyblade X em João Pessoa, criada para reunir jogadores,
+        organizar torneios, fortalecer o cenário competitivo local e aproximar novos bladers
+        da experiência oficial e divertida do Beyblade X.
+      </p>
+
+      <div class="buttons">
+        <a class="btn btn-primary" href="https://chat.whatsapp.com/HPLgeD3sJIU4Ep9VDhOjTp" target="_blank">Entrar no grupo</a>
+        <a class="btn btn-secondary" href="https://www.instagram.com/beyclubpbxjp?igsh=azJucnU0ZXF3dGJk" target="_blank">Ver Instagram</a>
+      </div>
+    </div>
+
+    <div class="hero-logo">
+      <img src="BXJP LOGO T.png" alt="Mascote e logo da BXJP" />
+    </div>
+  </main>
+
+  <section id="sobre">
+    <div class="section-title">
+      <span>Sobre a BXJP</span>
+      <h3>Comunidade, torneios e evolução competitiva</h3>
+    </div>
+
+    <div class="about">
+      <div class="about-box highlight">
+        <h4>O que é a BXJP?</h4>
+        <p>
+          A BXJP nasceu para organizar o cenário de Beyblade X em João Pessoa, criando encontros,
+          torneios, rankings e ações para jogadores iniciantes e competitivos.
+        </p>
+      </div>
+
+      <div class="about-box">
+        <h4>Nosso objetivo</h4>
+        <p>
+          Fortalecer a comunidade local, apresentar o hobby para novos jogadores e criar um ambiente
+          saudável, divertido e organizado para partidas, eventos e campeonatos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="links">
+    <div class="section-title">
+      <span>Acesse</span>
+      <h3>Links oficiais da comunidade</h3>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="icon">📸</div>
+        <h4>Instagram</h4>
+        <p>Acompanhe anúncios, fotos dos eventos, novidades e conteúdos da comunidade.</p>
+        <a href="https://www.instagram.com/beyclubpbxjp?igsh=azJucnU0ZXF3dGJk" target="_blank">@beyclubpbxjp</a>
+      </div>
+
+      <div class="card">
+        <div class="icon">💬</div>
+        <h4>Grupo WhatsApp</h4>
+        <p>Entre no grupo para conversar com jogadores, tirar dúvidas e acompanhar encontros.</p>
+        <a href="https://chat.whatsapp.com/HPLgeD3sJIU4Ep9VDhOjTp" target="_blank">Entrar no grupo</a>
+      </div>
+
+      <div class="card">
+        <div class="icon">🏆</div>
+        <h4>Challonge</h4>
+        <p>Área destinada às chaves, brackets, rankings de torneios e organização competitiva.</p>
+        <a href="https://challonge.com/pt_BR/communities/c49818c9bab04ca26281688b" target="_blank">Abrir Challonge</a>
+      </div>
+
+      <div class="card">
+        <div class="icon">⚡</div>
+        <h4>LBB</h4>
+        <p>Acesse a plataforma da LBB para inscrições, eventos e informações oficiais.</p>
+        <a href="https://lbboficial.com/dashboard" target="_blank">Acessar LBB</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="torneios">
+    <div class="section-title">
+      <span>Eventos</span>
+      <h3>Torneios e encontros BXJP</h3>
+    </div>
+
+    <div class="event-box">
+      <div>
+        <h3>Prepare seu Bey. A próxima batalha está chegando.</h3>
+        <p>
+          Acompanhe nosso Instagram e grupo oficial para saber datas de torneios, inscrições,
+          formatos, regras, premiações e encontros da comunidade BXJP.
+        </p>
+      </div>
+
+      <div class="event-actions">
+        <a class="btn btn-primary" href="https://www.instagram.com/beyclubpbxjp?igsh=azJucnU0ZXF3dGJk" target="_blank">Acompanhar novidades</a>
+        <a class="btn btn-secondary" href="https://lbboficial.com/dashboard" target="_blank">Ver inscrições na LBB</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="section-title">
+      <span>Contato</span>
+      <h3>Fale com a comunidade</h3>
+    </div>
+
+    <div class="about-box">
+      <h4>Quer participar ou conhecer a BXJP?</h4>
+      <p>
+        Siga nosso Instagram <strong>@beyclubpbxjp</strong> e entre no grupo oficial do WhatsApp.
+        Lá divulgamos encontros, torneios, regras, inscrições e novidades da cena local de Beyblade X.
+      </p>
+      <div class="buttons">
+        <a class="btn btn-primary" href="https://chat.whatsapp.com/HPLgeD3sJIU4Ep9VDhOjTp" target="_blank">Entrar no WhatsApp</a>
+        <a class="btn btn-secondary" href="https://www.instagram.com/beyclubpbxjp?igsh=azJucnU0ZXF3dGJk" target="_blank">Abrir Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>BXJP — Beyblade X João Pessoa | @beyclubpbxjp</p>
+    <img src="Beyblade_X_-_DranSword_3-60F_29.png" alt="Beyblade vermelha" class="floating-bey bey-left" />
+  <img src="00b6d070c7522c4f25e8e48b6358749c3a61 (2).png" alt="Beyblade azul" class="floating-bey bey-right" />
+
+  <footer>
+    <p>BXJP — Beyblade X João Pessoa | @beyclubpbxjp</p>
+  </footer>
+
+  <style>
+    .floating-bey {
+      position: fixed;
+      width: 170px;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.95;
+      filter: drop-shadow(0 0 20px rgba(255,122,0,0.25));
+      animation: spinFloat 12s linear infinite;
+    }
+
+    .bey-left {
+      left: -20px;
+      bottom: 40px;
+    }
+
+    .bey-right {
+      right: -10px;
+      top: 180px;
+      animation-direction: reverse;
+    }
+
+    @keyframes spinFloat {
+      0% {
+        transform: rotate(0deg) translateY(0px);
+      }
+
+      50% {
+        transform: rotate(180deg) translateY(-12px);
+      }
+
+      100% {
+        transform: rotate(360deg) translateY(0px);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .floating-bey {
+        width: 110px;
+        opacity: 0.55;
+      }
+    }
+  </style>
+</body>
+</html>
+</body>
+</html>
